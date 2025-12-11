@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - BiblioGestor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            width: 100%;
+            max-width: 500px;
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo h1 {
+            color: #1e3c72;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .logo p {
+            color: #4a6fa5;
+            font-size: 16px;
+            opacity: 0.8;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            color: #1e3c72;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e7ff;
+            border-radius: 10px;
+            font-size: 16px;
+            color: #333;
+            background: #f8faff;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #4a6fa5;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: #a0b4d6;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #3a62a8 0%, #2e4c82 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(42, 82, 152, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            width: 100%;
+            padding: 14px;
+            background: transparent;
+            color: #4a6fa5;
+            border: 2px solid #e0e7ff;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .btn-secondary:hover {
+            background: #f8faff;
+            border-color: #4a6fa5;
+        }
+
+        .password-strength {
+            margin-top: 5px;
+            height: 4px;
+            background: #e0e7ff;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease, background 0.3s ease;
+        }
+
+        .requirements {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .requirements ul {
+            padding-left: 20px;
+            margin-top: 5px;
+        }
+
+        .requirements li {
+            margin-bottom: 3px;
+        }
+
+        .requirements li.valid {
+            color: #27ae60;
+        }
+
+        .requirements li.valid::before {
+            content: "✓ ";
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 40px 25px;
+            }
+            
+            .logo h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <h1>BiblioGestor</h1>
+            <p>Crear Nueva Cuenta</p>
+        </div>
+        
+        <form action="Registrar.php" method="POST" id="registroForm">
+            <div class="form-group">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" name="nombre" required 
+                       placeholder="Ingresa tu nombre">
+            </div>
+            
+            <div class="form-group">
+                <label for="apellido">Apellido</label>
+                <input type="text" id="apellido" name="apellido" required 
+                       placeholder="Ingresa tu apellido">
+            </div>
+            
+            <div class="form-group">
+                <label for="gmail">Correo Electrónico</label>
+                <input type="email" id="gmail" name="gmail" required 
+                       placeholder="ejemplo@correo.com">
+            </div>
+            
+            <div class="form-group">
+                <label for="clave">Contraseña</label>
+                <input type="password" id="clave" name="clave" required 
+                       placeholder="Mínimo 6 caracteres"
+                       minlength="6">
+                <div class="password-strength">
+                    <div class="strength-bar" id="strengthBar"></div>
+                </div>
+                <div class="requirements" id="passwordRequirements">
+                    <ul>
+                        <li id="reqLength">Mínimo 6 caracteres</li>
+                        <li id="reqSecurity">Seguridad adecuada</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="confirmar_clave">Confirmar Contraseña</label>
+                <input type="password" id="confirmar_clave" name="confirmar_clave" required 
+                       placeholder="Repite tu contraseña">
+            </div>
+            
+            <button type="submit" class="btn-primary">Crear Cuenta</button>
+            <a href="index.html" class="btn-secondary">¿Ya tienes cuenta? Inicia Sesión</a>
+        </form>
+    </div>
+    
+    <script>
+        const passwordInput = document.getElementById('clave');
+        const confirmInput = document.getElementById('confirmar_clave');
+        const strengthBar = document.getElementById('strengthBar');
+        const reqLength = document.getElementById('reqLength');
+        const reqSecurity = document.getElementById('reqSecurity');
+        
+        passwordInput.addEventListener('input', function() {
+            const password = this.value;
+            let strength = 0;
+            
+            // Validar longitud
+            if (password.length >= 6) {
+                strength += 50;
+                reqLength.classList.add('valid');
+            } else {
+                reqLength.classList.remove('valid');
+            }
+            
+            // Validar seguridad básica
+            if (password.length >= 8 && /[A-Z]/.test(password) && /[0-9]/.test(password)) {
+                strength += 50;
+                reqSecurity.textContent = "Contraseña segura";
+                reqSecurity.classList.add('valid');
+            } else if (password.length >= 6) {
+                reqSecurity.textContent = "Contraseña aceptable";
+                reqSecurity.classList.add('valid');
+            } else {
+                reqSecurity.textContent = "Seguridad adecuada";
+                reqSecurity.classList.remove('valid');
+            }
+            
+            // Actualizar barra de fuerza
+            strengthBar.style.width = strength + '%';
+            strengthBar.style.background = strength >= 100 ? '#27ae60' : 
+                                          strength >= 50 ? '#f39c12' : '#e74c3c';
+        });
+        
+        document.getElementById('registroForm').addEventListener('submit', function(e) {
+            const password = passwordInput.value;
+            const confirm = confirmInput.value;
+            
+            if (password !== confirm) {
+                e.preventDefault();
+                alert('Las contraseñas no coinciden');
+                confirmInput.focus();
+                return false;
+            }
+            
+            if (password.length < 6) {
+                e.preventDefault();
+                alert('La contraseña debe tener al menos 6 caracteres');
+                passwordInput.focus();
+                return false;
+            }
+            
+            return true;
+        });
+    </script>
+</body>
+</html>
